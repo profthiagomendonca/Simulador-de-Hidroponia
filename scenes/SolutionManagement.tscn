@@ -1,0 +1,450 @@
+[gd_scene load_steps=4 format=3 uid="uid://c7t0m1i2n2v3"]
+
+[ext_resource type="Script" path="res://scripts/SolutionManagement.gd" id="1_solm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pvc"]
+bg_color = Color(0.12, 0.12, 0.12, 1)
+border_width_left = 2
+border_width_top = 40
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8, 0.8, 0.8, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+expand_margin_top = 5.0
+shadow_size = 2
+shadow_offset = Vector2(0, 2)
+
+[node name="SolutionManagement" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_solm")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12, 0.12, 0.12, 1)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 25
+
+[node name="Header" type="Label" parent="ScrollContainer/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Gestão da Solução Nutritiva"
+horizontal_alignment = 1
+
+[node name="DayHeader" type="HBoxContainer" parent="ScrollContainer/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 40
+
+[node name="DayLabel" type="Label" parent="ScrollContainer/VBox/DayHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "DIA 01 / 45"
+
+[node name="NextDayButton" type="Button" parent="ScrollContainer/VBox/DayHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "FINALIZAR DIA"
+
+[node name="GrowthProgress" type="VBoxContainer" parent="ScrollContainer/VBox"]
+layout_mode = 2
+
+[node name="HBox" type="HBoxContainer" parent="ScrollContainer/VBox/GrowthProgress"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ScrollContainer/VBox/GrowthProgress/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Desenvolvimento da Cultura:"
+
+[node name="ProgressBar" type="ProgressBar" parent="ScrollContainer/VBox/GrowthProgress"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+step = 0.1
+value = 10.0
+show_percentage = true
+
+[node name="WaterLabel" type="Label" parent="ScrollContainer/VBox/GrowthProgress/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Tanque: 100%"
+
+[node name="HealthLabel" type="Label" parent="ScrollContainer/VBox/GrowthProgress/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 0.5, 1)
+text = "Saúde: 100%"
+
+[node name="CropPreviewArea" type="PanelContainer" parent="ScrollContainer/VBox"]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pvc")
+
+[node name="CropPreviewContainer" type="GridContainer" parent="ScrollContainer/VBox/CropPreviewArea"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/h_separation = 15
+theme_override_constants/v_separation = 15
+columns = 10
+
+[node name="RealTimeSensors" type="HBoxContainer" parent="ScrollContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Label" type="Label" parent="ScrollContainer/VBox/RealTimeSensors"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.8, 1, 1)
+text = "MEDIÇÃO DO TANQUE:"
+
+[node name="CollectButton" type="Button" parent="ScrollContainer/VBox/RealTimeSensors"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 45)
+layout_mode = 2
+text = "Registrar Medição"
+
+[node name="RefillButton" type="Button" parent="ScrollContainer/VBox/RealTimeSensors"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 45)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.8, 0.2, 1)
+text = "Completar Reservatório"
+
+[node name="Diagnosis" type="HBoxContainer" parent="ScrollContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="PHGroup" type="VBoxContainer" parent="ScrollContainer/VBox/Diagnosis"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="ScrollContainer/VBox/Diagnosis/PHGroup"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.8, 1, 1)
+text = "HISTÓRICO: pH"
+horizontal_alignment = 1
+
+[node name="History" type="HBoxContainer" parent="ScrollContainer/VBox/Diagnosis/PHGroup"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Prev" type="VBoxContainer" parent="ScrollContainer/VBox/Diagnosis/PHGroup/History"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="ScrollContainer/VBox/Diagnosis/PHGroup/History/Prev"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Anterior"
+horizontal_alignment = 1
+
+[node name="PHPrevValue" type="Label" parent="ScrollContainer/VBox/Diagnosis/PHGroup/History/Prev"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "--"
+horizontal_alignment = 1
+
+[node name="PHPrevLED" type="ColorRect" parent="ScrollContainer/VBox/Diagnosis/PHGroup/History/Prev"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0.3, 0.3, 0.3, 1)
+
+[node name="Current" type="VBoxContainer" parent="ScrollContainer/VBox/Diagnosis/PHGroup/History"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="ScrollContainer/VBox/Diagnosis/PHGroup/History/Current"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Atual"
+horizontal_alignment = 1
+
+[node name="PHCurrValue" type="Label" parent="ScrollContainer/VBox/Diagnosis/PHGroup/History/Current"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "--"
+horizontal_alignment = 1
+
+[node name="PHCurrLED" type="ColorRect" parent="ScrollContainer/VBox/Diagnosis/PHGroup/History/Current"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0.3, 0.3, 0.3, 1)
+
+[node name="ECGroup" type="VBoxContainer" parent="ScrollContainer/VBox/Diagnosis"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="ScrollContainer/VBox/Diagnosis/ECGroup"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.8, 1, 1)
+text = "HISTÓRICO: CE"
+horizontal_alignment = 1
+
+[node name="History" type="HBoxContainer" parent="ScrollContainer/VBox/Diagnosis/ECGroup"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Prev" type="VBoxContainer" parent="ScrollContainer/VBox/Diagnosis/ECGroup/History"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="ScrollContainer/VBox/Diagnosis/ECGroup/History/Prev"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Anterior"
+horizontal_alignment = 1
+
+[node name="ECPrevValue" type="Label" parent="ScrollContainer/VBox/Diagnosis/ECGroup/History/Prev"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "--"
+horizontal_alignment = 1
+
+[node name="ECPrevLED" type="ColorRect" parent="ScrollContainer/VBox/Diagnosis/ECGroup/History/Prev"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0.3, 0.3, 0.3, 1)
+
+[node name="Current" type="VBoxContainer" parent="ScrollContainer/VBox/Diagnosis/ECGroup/History"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="ScrollContainer/VBox/Diagnosis/ECGroup/History/Current"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Atual"
+horizontal_alignment = 1
+
+[node name="ECCurrValue" type="Label" parent="ScrollContainer/VBox/Diagnosis/ECGroup/History/Current"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "--"
+horizontal_alignment = 1
+
+[node name="ECCurrLED" type="ColorRect" parent="ScrollContainer/VBox/Diagnosis/ECGroup/History/Current"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0.3, 0.3, 0.3, 1)
+
+[node name="TempGroup" type="VBoxContainer" parent="ScrollContainer/VBox/Diagnosis"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="ScrollContainer/VBox/Diagnosis/TempGroup"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.8, 1, 1)
+text = "HISTÓRICO: TEMP"
+horizontal_alignment = 1
+
+[node name="History" type="HBoxContainer" parent="ScrollContainer/VBox/Diagnosis/TempGroup"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Prev" type="VBoxContainer" parent="ScrollContainer/VBox/Diagnosis/TempGroup/History"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="ScrollContainer/VBox/Diagnosis/TempGroup/History/Prev"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Anterior"
+horizontal_alignment = 1
+
+[node name="TempPrevValue" type="Label" parent="ScrollContainer/VBox/Diagnosis/TempGroup/History/Prev"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "--"
+horizontal_alignment = 1
+
+[node name="TempPrevLED" type="ColorRect" parent="ScrollContainer/VBox/Diagnosis/TempGroup/History/Prev"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0.3, 0.3, 0.3, 1)
+
+[node name="Current" type="VBoxContainer" parent="ScrollContainer/VBox/Diagnosis/TempGroup/History"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="ScrollContainer/VBox/Diagnosis/TempGroup/History/Current"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Atual"
+horizontal_alignment = 1
+
+[node name="TempCurrValue" type="Label" parent="ScrollContainer/VBox/Diagnosis/TempGroup/History/Current"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "--"
+horizontal_alignment = 1
+
+[node name="TempCurrLED" type="ColorRect" parent="ScrollContainer/VBox/Diagnosis/TempGroup/History/Current"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0.3, 0.3, 0.3, 1)
+
+[node name="SuggestionsArea" type="PanelContainer" parent="ScrollContainer/VBox"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+
+[node name="SuggestionsLabel" type="RichTextLabel" parent="ScrollContainer/VBox/SuggestionsArea"]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+text = "[center]Prezado aluno, realize uma coleta para receber sugestões de melhoria.[/center]"
+
+[node name="InputSection" type="HBoxContainer" parent="ScrollContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="PHInputGroup" type="VBoxContainer" parent="ScrollContainer/VBox/InputSection"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="ScrollContainer/VBox/InputSection/PHInputGroup"]
+layout_mode = 2
+text = "Registrar pH:"
+horizontal_alignment = 1
+
+[node name="PHInput" type="SpinBox" parent="ScrollContainer/VBox/InputSection/PHInputGroup"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 14.0
+step = 0.1
+value = 7.0
+alignment = 1
+
+[node name="ECInputGroup" type="VBoxContainer" parent="ScrollContainer/VBox/InputSection"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="ScrollContainer/VBox/InputSection/ECInputGroup"]
+layout_mode = 2
+text = "Registrar CE:"
+horizontal_alignment = 1
+
+[node name="ECInput" type="SpinBox" parent="ScrollContainer/VBox/InputSection/ECInputGroup"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 10000.0
+step = 10.0
+value = 1500.0
+alignment = 1
+suffix = "µS/cm"
+
+[node name="TempInputGroup" type="VBoxContainer" parent="ScrollContainer/VBox/InputSection"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="ScrollContainer/VBox/InputSection/TempInputGroup"]
+layout_mode = 2
+text = "Registrar Temp:"
+horizontal_alignment = 1
+
+[node name="TempInput" type="SpinBox" parent="ScrollContainer/VBox/InputSection/TempInputGroup"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 50.0
+step = 0.1
+value = 25.0
+alignment = 1
+suffix = "°C"
+
+[node name="DateInputGroup" type="VBoxContainer" parent="ScrollContainer/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ScrollContainer/VBox/DateInputGroup"]
+layout_mode = 2
+text = "Data da Medição (Manual):"
+
+[node name="DateInput" type="LineEdit" parent="ScrollContainer/VBox/DateInputGroup"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Ex: 15/04/2026"
+
+[node name="NotesSection" type="VBoxContainer" parent="ScrollContainer/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ScrollContainer/VBox/NotesSection"]
+layout_mode = 2
+text = "Anotações e Observações do Aluno:"
+
+[node name="Annotations" type="TextEdit" parent="ScrollContainer/VBox/NotesSection"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+placeholder_text = "Ex: Adicionei 200ml de solução nutritiva A e B..."
+wrap_mode = 1
+
+[node name="ActionButtons" type="HBoxContainer" parent="ScrollContainer/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+alignment = 1
+theme_override_constants/separation = 20
+
+[node name="PauseButton" type="Button" parent="ScrollContainer/VBox/ActionButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.65, 0.1, 1)
+theme_override_font_sizes/font_size = 22
+text = "⏸ PAUSAR E SALVAR"
+
+[node name="Finish" type="Button" parent="ScrollContainer/VBox/ActionButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 22
+text = "FINALIZAR E COLHER"
+
+[connection signal="pressed" from="ScrollContainer/VBox/RealTimeSensors/CollectButton" to="." method="_on_collect_sample_pressed"]
+[connection signal="pressed" from="ScrollContainer/VBox/RealTimeSensors/RefillButton" to="." method="_on_refill_pressed"]
+[connection signal="pressed" from="ScrollContainer/VBox/DayHeader/NextDayButton" to="." method="_on_next_day_pressed"]
+[connection signal="pressed" from="ScrollContainer/VBox/ActionButtons/PauseButton" to="." method="_on_pause_simulation_pressed"]
+[connection signal="pressed" from="ScrollContainer/VBox/ActionButtons/Finish" to="." method="_on_finish_simulation_pressed"]

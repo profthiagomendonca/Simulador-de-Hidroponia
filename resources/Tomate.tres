@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CropType" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/CropType.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/plants/draw_tomate.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/plants/plt_tomate_seedling.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/plants/plt_tomate_growing.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/plants/plt_tomate_wilted.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/plants/plt_tomate_dead.png" id="6"]
+
+[resource]
+script = ExtResource("1")
+name = "Tomate"
+image = ExtResource("2")
+texture_seedling = ExtResource("3")
+texture_growing = ExtResource("4")
+texture_mature = ExtResource("2")
+texture_wilted = ExtResource("5")
+texture_dead = ExtResource("6")
+ideal_ph_min = 7.0
+ideal_ph_max = 8.0
+ideal_ec_min = 1500.0
+ideal_ec_max = 1800.0
+growth_time_days = 90
+description = "O tomateiro e exigente e requer altos niveis de nutrientes (CE)."

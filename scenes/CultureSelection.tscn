@@ -1,0 +1,113 @@
+[gd_scene load_steps=2 format=3 uid="uid://dg7t0m2h4n1v"]
+
+[ext_resource type="Script" path="res://scripts/CultureSelection.gd" id="1_csel"]
+
+[node name="CultureSelection" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_csel")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.06, 0.1, 1)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 22
+
+[node name="Header" type="Label" parent="ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 36
+text = "ESCOLHA SUA CULTURA"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.7, 1)
+theme_override_font_sizes/font_size = 16
+text = "Culturas desbloqueadas de acordo com seu nível de Maestria"
+horizontal_alignment = 1
+
+[node name="PlayerStatus" type="PanelContainer" parent="ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="ScrollContainer/VBoxContainer/PlayerStatus"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 14
+
+[node name="StatusVBox" type="VBoxContainer" parent="ScrollContainer/VBoxContainer/PlayerStatus/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TopRow" type="HBoxContainer" parent="ScrollContainer/VBoxContainer/PlayerStatus/Margin/StatusVBox"]
+layout_mode = 2
+
+[node name="LevelLabel" type="Label" parent="ScrollContainer/VBoxContainer/PlayerStatus/Margin/StatusVBox/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "🏅 Nível 1"
+
+[node name="MasteryLabel" type="Label" parent="ScrollContainer/VBoxContainer/PlayerStatus/Margin/StatusVBox/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "0 / 1000 PM"
+horizontal_alignment = 2
+
+[node name="LevelBar" type="ProgressBar" parent="ScrollContainer/VBoxContainer/PlayerStatus/Margin/StatusVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+max_value = 1000.0
+value = 0.0
+show_percentage = true
+
+[node name="UnlockHint" type="Label" parent="ScrollContainer/VBoxContainer/PlayerStatus/Margin/StatusVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Complete simulações para evoluir de nível!"
+horizontal_alignment = 1
+
+[node name="Separator" type="HSeparator" parent="ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="GridLabel" type="Label" parent="ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+theme_override_font_sizes/font_size = 16
+text = "CULTURAS DISPONÍVEIS:"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="ScrollContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+columns = 2

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CropType" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/CropType.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/plants/draw_espinafre.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/plants/plt_espinafre_growing.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/plants/plt_espinafre_wilted.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/plants/plt_espinafre_dead.png" id="5"]
+[ext_resource type="Texture2D" path="res://Imagens/Muda.png" id="6"]
+
+[resource]
+script = ExtResource("1")
+name = "Espinafre"
+image = ExtResource("2")
+texture_seedling = ExtResource("6")
+texture_growing = ExtResource("3")
+texture_mature = ExtResource("2")
+texture_wilted = ExtResource("4")
+texture_dead = ExtResource("5")
+ideal_ph_min = 6.0
+ideal_ph_max = 7.0
+ideal_ec_min = 1300.0
+ideal_ec_max = 1600.0
+growth_time_days = 45
+description = "O espinafre prefere temperaturas mais amenas na solucao nutritiva."

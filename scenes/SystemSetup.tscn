@@ -1,0 +1,206 @@
+[gd_scene load_steps=2 format=3 uid="uid://dm6t0m1h3n1v"]
+
+[ext_resource type="Script" path="res://scripts/SystemSetup.gd" id="1_sysp"]
+
+[node name="SystemSetup" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sysp")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1, 0.1, 0.1, 1)
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = 50.0
+offset_right = -20.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Header" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Montagem da Bancada"
+horizontal_alignment = 2
+
+[node name="Lines" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBox/Lines"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Número de Linhas:"
+
+[node name="LinesSlider" type="HSlider" parent="VBox/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 1.0
+max_value = 10.0
+value = 1.0
+
+[node name="LinesInput" type="SpinBox" parent="VBox/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 1.0
+max_value = 10.0
+value = 1.0
+
+[node name="Plants" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBox/Plants"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Mudas por Linha:"
+
+[node name="PlantsSlider" type="HSlider" parent="VBox/Plants"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 1.0
+max_value = 50.0
+value = 1.0
+
+[node name="PlantsInput" type="SpinBox" parent="VBox/Plants"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 1.0
+max_value = 50.0
+value = 1.0
+
+[node name="Spacing" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBox/Spacing"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Espaçamento (cm):"
+
+[node name="SpacingSlider" type="HSlider" parent="VBox/Spacing"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 10.0
+max_value = 50.0
+value = 25.0
+
+[node name="SpacingInput" type="SpinBox" parent="VBox/Spacing"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 10.0
+max_value = 50.0
+value = 25.0
+suffix = "cm"
+
+[node name="Tilt" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBox/Tilt"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Inclinação (%):"
+
+[node name="TiltSlider" type="HSlider" parent="VBox/Tilt"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 10.0
+step = 0.5
+
+[node name="TiltInput" type="SpinBox" parent="VBox/Tilt"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 10.0
+step = 0.5
+suffix = "%"
+
+[node name="Warnings" type="PanelContainer" parent="VBox"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="VBox/Warnings"]
+layout_mode = 2
+color = Color(1, 1, 1, 0.05)
+
+[node name="SetupWarningLabel" type="Label" parent="VBox/Warnings"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Aguardando configuração..."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Tips" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_font_sizes/font_size = 14
+text = "Dica Técnica: Inclinação ideal (2% a 4%) | Espaçamento ideal (mínimo 20cm)"
+horizontal_alignment = 1
+
+[node name="Actions" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="NoButton" type="Button" parent="VBox/Actions"]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+text = "NÃO (Voltar)"
+
+[node name="YesButton" type="Button" parent="VBox/Actions"]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+text = "SIM (Confirmar)"
+
+[node name="PreviewPanel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -200.0
+offset_right = -50.0
+offset_bottom = 200.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="PlantsContainer" type="Control" parent="PreviewPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 400)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[connection signal="value_changed" from="VBox/Lines/LinesSlider" to="." method="_on_slider_value_changed"]
+[connection signal="value_changed" from="VBox/Lines/LinesInput" to="." method="_on_input_value_changed" binds= ["lines"]]
+[connection signal="value_changed" from="VBox/Plants/PlantsSlider" to="." method="_on_slider_value_changed"]
+[connection signal="value_changed" from="VBox/Plants/PlantsInput" to="." method="_on_input_value_changed" binds= ["plants"]]
+[connection signal="value_changed" from="VBox/Spacing/SpacingSlider" to="." method="_on_slider_value_changed"]
+[connection signal="value_changed" from="VBox/Spacing/SpacingInput" to="." method="_on_input_value_changed" binds= ["spacing"]]
+[connection signal="value_changed" from="VBox/Tilt/TiltSlider" to="." method="_on_slider_value_changed"]
+[connection signal="value_changed" from="VBox/Tilt/TiltInput" to="." method="_on_input_value_changed" binds= ["tilt"]]
+[connection signal="pressed" from="VBox/Actions/NoButton" to="." method="_on_cancel_pressed"]
+[connection signal="pressed" from="VBox/Actions/YesButton" to="." method="_on_confirm_pressed"]

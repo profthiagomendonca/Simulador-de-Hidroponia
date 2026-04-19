@@ -1,0 +1,303 @@
+[gd_scene load_steps=2 format=3 uid="uid://c7t0m1i2n2v4"]
+
+[ext_resource type="Script" path="res://scripts/Results.gd" id="1_rslt"]
+
+[node name="Results" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rslt")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.06, 0.1, 1)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="ScrollContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 34
+text = "RELATÓRIO FINAL DE PRODUÇÃO"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="ScrollContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.7, 1)
+theme_override_font_sizes/font_size = 16
+text = "Simulação de Hidroponia — Ciclo de 45 Dias"
+horizontal_alignment = 1
+
+[node name="ScoreTitle" type="Label" parent="ScrollContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+theme_override_font_sizes/font_size = 18
+text = "PRODUTIVIDADE GERAL"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="ScrollContainer/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0, 1)
+theme_override_font_sizes/font_size = 72
+text = "--"
+horizontal_alignment = 1
+
+[node name="MedalIcon" type="TextureRect" parent="ScrollContainer/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MedalLabel" type="Label" parent="ScrollContainer/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "..."
+horizontal_alignment = 1
+
+[node name="Sep1" type="HSeparator" parent="ScrollContainer/VBox"]
+layout_mode = 2
+
+[node name="CategoriesTitle" type="Label" parent="ScrollContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "DESEMPENHO POR CATEGORIA"
+horizontal_alignment = 1
+
+[node name="CardsGrid" type="GridContainer" parent="ScrollContainer/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 2
+
+[node name="PHCard" type="PanelContainer" parent="ScrollContainer/VBox/CardsGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PHVBox" type="VBoxContainer" parent="ScrollContainer/VBox/CardsGrid/PHCard"]
+layout_mode = 2
+
+[node name="PHTitle" type="Label" parent="ScrollContainer/VBox/CardsGrid/PHCard/PHVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.85, 1, 1)
+text = "⚗ ESTABILIDADE DO pH"
+horizontal_alignment = 1
+
+[node name="Bar" type="ProgressBar" parent="ScrollContainer/VBox/CardsGrid/PHCard/PHVBox"]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+max_value = 100.0
+value = 0.0
+
+[node name="ValueLabel" type="Label" parent="ScrollContainer/VBox/CardsGrid/PHCard/PHVBox"]
+layout_mode = 2
+text = "--"
+horizontal_alignment = 1
+
+[node name="ECCard" type="PanelContainer" parent="ScrollContainer/VBox/CardsGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ECVBox" type="VBoxContainer" parent="ScrollContainer/VBox/CardsGrid/ECCard"]
+layout_mode = 2
+
+[node name="ECTitle" type="Label" parent="ScrollContainer/VBox/CardsGrid/ECCard/ECVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 1, 0.6, 1)
+text = "🌿 EQUILÍBRIO NUTRICIONAL (CE)"
+horizontal_alignment = 1
+
+[node name="Bar" type="ProgressBar" parent="ScrollContainer/VBox/CardsGrid/ECCard/ECVBox"]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+max_value = 100.0
+value = 0.0
+
+[node name="ValueLabel" type="Label" parent="ScrollContainer/VBox/CardsGrid/ECCard/ECVBox"]
+layout_mode = 2
+text = "--"
+horizontal_alignment = 1
+
+[node name="TempCard" type="PanelContainer" parent="ScrollContainer/VBox/CardsGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TempVBox" type="VBoxContainer" parent="ScrollContainer/VBox/CardsGrid/TempCard"]
+layout_mode = 2
+
+[node name="TempTitle" type="Label" parent="ScrollContainer/VBox/CardsGrid/TempCard/TempVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.6, 0.2, 1)
+text = "🌡 CONTROLE TÉRMICO"
+horizontal_alignment = 1
+
+[node name="Bar" type="ProgressBar" parent="ScrollContainer/VBox/CardsGrid/TempCard/TempVBox"]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+max_value = 100.0
+value = 0.0
+
+[node name="ValueLabel" type="Label" parent="ScrollContainer/VBox/CardsGrid/TempCard/TempVBox"]
+layout_mode = 2
+text = "--"
+horizontal_alignment = 1
+
+[node name="WaterCard" type="PanelContainer" parent="ScrollContainer/VBox/CardsGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="WaterVBox" type="VBoxContainer" parent="ScrollContainer/VBox/CardsGrid/WaterCard"]
+layout_mode = 2
+
+[node name="WaterTitle" type="Label" parent="ScrollContainer/VBox/CardsGrid/WaterCard/WaterVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.7, 1, 1)
+text = "💧 ESTABILIDADE HÍDRICA"
+horizontal_alignment = 1
+
+[node name="Bar" type="ProgressBar" parent="ScrollContainer/VBox/CardsGrid/WaterCard/WaterVBox"]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+max_value = 100.0
+value = 0.0
+
+[node name="ValueLabel" type="Label" parent="ScrollContainer/VBox/CardsGrid/WaterCard/WaterVBox"]
+layout_mode = 2
+text = "--"
+horizontal_alignment = 1
+
+[node name="StructureCard" type="PanelContainer" parent="ScrollContainer/VBox/CardsGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StructVBox" type="VBoxContainer" parent="ScrollContainer/VBox/CardsGrid/StructureCard"]
+layout_mode = 2
+
+[node name="StructTitle" type="Label" parent="ScrollContainer/VBox/CardsGrid/StructureCard/StructVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.6, 1, 1)
+text = "🏗 QUALIDADE ESTRUTURAL"
+horizontal_alignment = 1
+
+[node name="Bar" type="ProgressBar" parent="ScrollContainer/VBox/CardsGrid/StructureCard/StructVBox"]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+max_value = 100.0
+value = 0.0
+
+[node name="ValueLabel" type="Label" parent="ScrollContainer/VBox/CardsGrid/StructureCard/StructVBox"]
+layout_mode = 2
+text = "--"
+horizontal_alignment = 1
+
+[node name="RegistriesCard" type="PanelContainer" parent="ScrollContainer/VBox/CardsGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RegVBox" type="VBoxContainer" parent="ScrollContainer/VBox/CardsGrid/RegistriesCard"]
+layout_mode = 2
+
+[node name="RegTitle" type="Label" parent="ScrollContainer/VBox/CardsGrid/RegistriesCard/RegVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0.4, 1)
+text = "📋 TOTAL DE REGISTROS"
+horizontal_alignment = 1
+
+[node name="RegistriesLabel" type="Label" parent="ScrollContainer/VBox/CardsGrid/RegistriesCard/RegVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0.4, 1)
+theme_override_font_sizes/font_size = 28
+text = "--"
+horizontal_alignment = 1
+
+[node name="RegistriesSubLabel" type="Label" parent="ScrollContainer/VBox/CardsGrid/RegistriesCard/RegVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "medições realizadas"
+horizontal_alignment = 1
+
+[node name="Sep2" type="HSeparator" parent="ScrollContainer/VBox"]
+layout_mode = 2
+
+[node name="DiagnosisArea" type="PanelContainer" parent="ScrollContainer/VBox"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+
+[node name="DiagnosisLabel" type="RichTextLabel" parent="ScrollContainer/VBox/DiagnosisArea"]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+text = "[center]Calculando diagnóstico...[/center]"
+
+[node name="Sep3" type="HSeparator" parent="ScrollContainer/VBox"]
+layout_mode = 2
+
+[node name="EarnedMaestria" type="Label" parent="ScrollContainer/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 1, 0.7, 1)
+theme_override_font_sizes/font_size = 22
+text = "+0 Pontos de Maestria"
+horizontal_alignment = 1
+
+[node name="LevelProgress" type="ProgressBar" parent="ScrollContainer/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+value = 0.0
+show_percentage = true
+
+[node name="ProgressionLabel" type="Label" parent="ScrollContainer/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Nível 1 → Nível 2"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="ScrollContainer/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 55)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 18
+text = "🔄 NOVA SIMULAÇÃO"
+
+[node name="PrintButton" type="Button" parent="ScrollContainer/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 55)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 18
+text = "📄 SALVAR RELATÓRIO"
+
+[connection signal="pressed" from="ScrollContainer/VBox/RestartButton" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="ScrollContainer/VBox/PrintButton" to="." method="_on_print_pressed"]

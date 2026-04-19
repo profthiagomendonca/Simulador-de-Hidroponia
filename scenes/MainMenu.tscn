@@ -1,0 +1,142 @@
+[gd_scene load_steps=3 format=3 uid="uid://c6f3y2j8k8l7r"]
+
+[ext_resource type="Script" path="res://scripts/MainMenu.gd" id="1_m4n6k"]
+[ext_resource type="Texture2D" path="res://assets/moldura_realista.png" id="2_img_esq"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_m4n6k")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.06, 0.1, 1)
+
+[node name="LeftIllustration" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+texture = ExtResource("2_img_esq")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="UILayout" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Spacer" type="Control" parent="UILayout"]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="UILayout"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UILayout/CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Title" type="Label" parent="UILayout/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 72
+text = "HIDROPONIA"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="UILayout/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Simulador de Treinamento"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="UILayout/CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+
+[node name="NameContainer" type="VBoxContainer" parent="UILayout/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="NameLabel" type="Label" parent="UILayout/CenterContainer/VBoxContainer/NameContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.7, 1)
+theme_override_font_sizes/font_size = 14
+text = "IDENTIFICAÇÃO DO ALUNO:"
+horizontal_alignment = 1
+
+[node name="NameEdit" type="LineEdit" parent="UILayout/CenterContainer/VBoxContainer/NameContainer"]
+custom_minimum_size = Vector2(300, 45)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+placeholder_text = "Digite seu nome completo..."
+alignment = 1
+max_length = 50
+clear_button_enabled = true
+
+[node name="PlayButton" type="Button" parent="UILayout/CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 26
+text = "INICIAR SIMULAÇÃO"
+
+[node name="ContinueInfo" type="Label" parent="UILayout/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "Simulação em andamento..."
+horizontal_alignment = 1
+autowrap_mode = 3
+visible = false
+
+[node name="ContinueButton" type="Button" parent="UILayout/CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 24
+text = "CONTINUAR REGISTRO"
+visible = false
+
+[node name="NewCultureButton" type="Button" parent="UILayout/CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+theme_override_font_sizes/font_size = 20
+text = "ACOMPANHAR NOVA CULTURA"
+visible = false
+
+[node name="QuitButton" type="Button" parent="UILayout/CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(300, 55)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "SAIR"
+
+[node name="ResetButton" type="Button" parent="UILayout/CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(300, 35)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.4, 0.4, 1)
+theme_override_font_sizes/font_size = 16
+text = "ZERAR PROGRESSO (TOTAL)"
+
+[connection signal="text_changed" from="UILayout/CenterContainer/VBoxContainer/NameContainer/NameEdit" to="." method="_on_name_edit_text_changed"]
+[connection signal="pressed" from="UILayout/CenterContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="UILayout/CenterContainer/VBoxContainer/ContinueButton" to="." method="_on_continue_button_pressed"]
+[connection signal="pressed" from="UILayout/CenterContainer/VBoxContainer/NewCultureButton" to="." method="_on_new_culture_button_pressed"]
+[connection signal="pressed" from="UILayout/CenterContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="UILayout/CenterContainer/VBoxContainer/ResetButton" to="." method="_on_reset_button_pressed"]

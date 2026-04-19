@@ -1,0 +1,17 @@
+# Godot 4 standard .gitignore
+.godot/
+.import/
+export/
+*.translation
+*.tmp
+*.log
+*.pck
+*.exe
+*.zip
+*.rar
+*.7z
+android/
+ios/
+.DS_Store
+Thumbs.db
+desktop.ini
