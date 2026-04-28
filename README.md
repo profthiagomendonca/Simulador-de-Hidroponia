@@ -19,7 +19,7 @@ Este simulador foi desenhado para te ajudar a desenvolver competências fundamen
 - **Rigor Científico**: Pratique o registro preciso de dados técnicos — um hábito essencial para qualquer cientista ou produtor profissional.
 - **Pensamento Crítico**: Tome decisões rápidas sobre manutenção do tanque e ajustes estruturais.
 
-## Como Funciona a Simulação?
+## Como Funciona?
 
 1. **Escolha sua Cultura**: De alfaces crocantes a morangos suculentos, cada planta tem suas próprias exigências.
 2. **Configure o Sistema**: Defina o número de bancadas, a inclinação das calhas e o espaçamento entre plantas.
