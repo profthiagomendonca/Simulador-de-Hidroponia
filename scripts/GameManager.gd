@@ -202,12 +202,12 @@ func advance_day():
 			ec_dist = current_ec - current_crop.ideal_ec_max
 		var ec_h = max(0.0, 100.0 - (ec_dist * 0.2))
 		
-		# 3. Temperatura (Ideal 23 - 29)
+		# 3. Temperatura
 		var temp_dist = 0.0
-		if current_temp < 23.0:
-			temp_dist = 23.0 - current_temp
-		elif current_temp > 29.0:
-			temp_dist = current_temp - 29.0
+		if current_temp < current_crop.ideal_temp_min:
+			temp_dist = current_crop.ideal_temp_min - current_temp
+		elif current_temp > current_crop.ideal_temp_max:
+			temp_dist = current_temp - current_crop.ideal_temp_max
 		var temp_h = max(0.0, 100.0 - (temp_dist * 20.0))
 		
 		ph_health_accum += ph_h

@@ -16,5 +16,7 @@ class_name CropType
 @export var ideal_ph_max: float = 7.0
 @export var ideal_ec_min: float = 1500.0
 @export var ideal_ec_max: float = 2000.0
+@export var ideal_temp_min: float = 23.0
+@export var ideal_temp_max: float = 29.0
 @export var growth_time_days: int = 30
 @export var description: String = ""

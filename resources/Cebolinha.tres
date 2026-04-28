@@ -20,5 +20,7 @@ ideal_ph_min = 7.0
 ideal_ph_max = 8.0
 ideal_ec_min = 1500.0
 ideal_ec_max = 1800.0
+ideal_temp_min = 13.0
+ideal_temp_max = 25.0
 growth_time_days = 45
 description = "A cebolinha requer niveis moderados de condutividade eletrica."

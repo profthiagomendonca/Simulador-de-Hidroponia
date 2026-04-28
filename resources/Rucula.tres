@@ -20,5 +20,7 @@ ideal_ph_min = 6.0
 ideal_ph_max = 7.0
 ideal_ec_min = 1300.0
 ideal_ec_max = 1600.0
+ideal_temp_min = 18.0
+ideal_temp_max = 20.0
 growth_time_days = 45
 description = "A rucula tem um ciclo curto e cresce rapidamente em sistemas NFT."

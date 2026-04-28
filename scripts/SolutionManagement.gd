@@ -190,7 +190,7 @@ func _on_collect_sample_pressed():
 	}
 	GameManager.current_temp_record = {
 		"value": captured_temp,
-		"status": _get_temp_status_color(captured_temp)
+		"status": _get_temp_status_color(captured_temp, crop)
 	}
 	
 	# --- APLICAÇÃO TÉCNICA (Ação Corretiva do Aluno) ---
@@ -203,7 +203,7 @@ func _on_collect_sample_pressed():
 	GameManager.total_registries += 1
 	var is_ph_ok = _get_ph_status_color(captured_ph, crop.name) == Color.GREEN
 	var is_ec_ok = _get_ec_status_color(captured_ec, crop.name) == Color.GREEN
-	var is_temp_ok = _get_temp_status_color(captured_temp) == Color.GREEN
+	var is_temp_ok = _get_temp_status_color(captured_temp, crop) == Color.GREEN
 	
 	if is_ph_ok and is_ec_ok and is_temp_ok:
 		GameManager.accurate_registries += 1
@@ -238,9 +238,12 @@ func _get_ec_status_color(val, crop_name):
 		elif (val >= 1000.0 and val < 1300.0) or (val > 1600.0 and val <= 1700.0): return Color.YELLOW
 		else: return Color.RED
 
-func _get_temp_status_color(val):
-	if val >= 23.0 and val <= 29.0: return Color.GREEN
-	elif (val >= 20.0 and val < 23.0) or (val > 29.0 and val <= 32.0): return Color.YELLOW
+func _get_temp_status_color(val, crop):
+	if not crop: return Color.GREEN
+	var min_t = crop.ideal_temp_min
+	var max_t = crop.ideal_temp_max
+	if val >= min_t and val <= max_t: return Color.GREEN
+	elif (val >= min_t - 3.0 and val < min_t) or (val > max_t and val <= max_t + 3.0): return Color.YELLOW
 	else: return Color.RED
 
 func _update_feedback_pedagogico():
@@ -273,9 +276,9 @@ func _update_feedback_pedagogico():
 		final_text += "- [color=red][b]CE Critico (%.0f uS/cm).[/b][/color] Corrija IMEDIATAMENTE!\n" % local_ec
 		
 	# Feedback de Temperatura
-	if _get_temp_status_color(local_temp) == Color.GREEN:
+	if _get_temp_status_color(local_temp, local_crop) == Color.GREEN:
 		final_text += "OK - Temperatura: Ideal.\n"
-	elif _get_temp_status_color(local_temp) == Color.YELLOW:
+	elif _get_temp_status_color(local_temp, local_crop) == Color.YELLOW:
 		final_text += "- [color=yellow]Temperatura em Alerta (%.1f C).[/color]\n" % local_temp
 	else:
 		final_text += "- [color=red]Temperatura Critica (%.1f C).[/color]\n" % local_temp
